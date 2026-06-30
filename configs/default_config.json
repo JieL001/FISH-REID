@@ -1,0 +1,23 @@
+{
+  "measurement": {
+    "mm_per_pixel": 0.72,
+    "use_annotation_measurement": true
+  },
+  "reid": {
+    "known_threshold": 0.82,
+    "topk": 5,
+    "feature": "hsv_histogram"
+  },
+  "open_set": {
+    "unknown_label": "UNKNOWN",
+    "auto_collect_unknown": true,
+    "min_samples_for_enrollment": 5
+  },
+  "continual_learning": {
+    "min_new_samples_per_id": 10,
+    "replay_ratio": 0.3,
+    "freeze_backbone": true,
+    "schedule": "weekly"
+  }
+}
+

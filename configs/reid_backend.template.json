@@ -1,0 +1,8 @@
+{
+  "kind": "cadl_clipreid",
+  "gallery": "cadl_gallery.json",
+  "backend_module": "cadl_clipreid_runtime.py",
+  "config_path": "cadl_clipreid_config.yml",
+  "checkpoint_path": "cadl_clipreid.pth",
+  "device": "cuda"
+}

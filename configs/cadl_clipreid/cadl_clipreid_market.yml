@@ -1,0 +1,114 @@
+MODEL:
+  META_ARCHITECTURE: Baseline
+  DEVICE: cuda
+  PIXEL_MEAN: [122.771, 116.746, 104.094]
+  PIXEL_STD: [68.501, 66.632, 70.323]
+
+  BACKBONE:
+    NAME: build_vit_backbone
+    DEPTH: base
+    FEAT_DIM: 768
+    PRETRAIN: True
+    PRETRAIN_STYLE: clip
+    PRETRAIN_PATH: models/cadl_clipreid/clip_vit_b16_fastreid.pth
+    STRIDE_SIZE: [16, 16]
+    DROP_PATH_RATIO: 0.1
+    DROP_RATIO: 0.0
+    ATT_DROP_RATE: 0.0
+
+  HEADS:
+    NAME: EmbeddingHead
+    NORM: BN
+    WITH_BNNECK: True
+    POOL_LAYER: Identity
+    NECK_FEAT: before
+    CLS_LAYER: Linear
+    NUM_CLASSES: 0
+
+  LOSSES:
+    NAME: ("CrossEntropyLoss", "TripletLoss",)
+
+    CE:
+      EPSILON: 0.0
+      SCALE: 1.0
+
+    TRI:
+      MARGIN: 0.0
+      HARD_MINING: True
+      NORM_FEAT: False
+      SCALE: 1.0
+
+    CEMS:
+      ENABLED: True
+      TOPK: 2
+      UPDATE_TOPK: 5
+      MOMENTUM: 0.98
+      NEG_MARGIN: 0.10
+      SCALE: 0.01
+      MIN_CONF: 0.02
+      FEAT_SCALE: 0.03
+      FEAT_MARGIN: 0.10
+      PROTO_MOMENTUM: 0.90
+      WARM_EPOCHS: 40
+      DECAY_EPOCHS: 30
+
+DATASETS:
+  # The exported training folder follows the Market1501 directory convention:
+  # bounding_box_train/query/bounding_box_test.
+  NAMES: ("Market1501",)
+  TESTS: ("Market1501",)
+
+INPUT:
+  SIZE_TRAIN: [256, 128]
+  SIZE_TEST: [256, 128]
+
+  REA:
+    ENABLED: True
+    PROB: 0.5
+
+  FLIP:
+    ENABLED: True
+
+  PADDING:
+    ENABLED: True
+
+  CJ:
+    ENABLED: True
+    PROB: 0.8
+    BRIGHTNESS: 0.2
+    CONTRAST: 0.2
+    SATURATION: 0.15
+    HUE: 0.1
+
+DATALOADER:
+  SAMPLER_TRAIN: NaiveIdentitySampler
+  NUM_INSTANCE: 4
+  NUM_WORKERS: 8
+
+SOLVER:
+  AMP:
+    ENABLED: True
+  OPT: SGD
+  MAX_EPOCH: 120
+  BASE_LR: 0.008
+  WEIGHT_DECAY: 0.0001
+  IMS_PER_BATCH: 32
+
+  SCHED: CosineAnnealingLR
+  ETA_MIN_LR: 0.000016
+  WARMUP_FACTOR: 0.01
+  WARMUP_ITERS: 1000
+
+  CLIP_GRADIENTS:
+    ENABLED: True
+
+  CHECKPOINT_PERIOD: 3
+
+TEST:
+  EVAL_PERIOD: 3
+  IMS_PER_BATCH: 128
+  RERANK:
+    ENABLED: False
+
+CUDNN_BENCHMARK: True
+OUTPUT_DIR: models/cadl_clipreid/train_runs/default

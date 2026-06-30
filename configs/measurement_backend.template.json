@@ -1,0 +1,7 @@
+{
+  "kind": "production_module",
+  "backend_module": "fish_measurement_runtime.py",
+  "config_path": "fish_measurement_config.yml",
+  "checkpoint_path": "fish_measurement.pth",
+  "device": "cuda"
+}

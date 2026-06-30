@@ -1,0 +1,29 @@
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.codex_tmp/
+.DS_Store
+Thumbs.db
+
+# Generated runtime outputs and deployment bundles
+outputs/
+models/
+deploy_bundle/
+deploy_bundle*/
+dist/
+*.log
+
+# Generated or local datasets. Keep only the dataset-format README.
+data/*
+!data/README.md
+
+# Local backup archives should live outside the repository.
+project_backups/
+*.zip
+*.7z
+*.rar
+
+# Legacy mojibake copy; use USAGE.md instead.
+使用说明.md

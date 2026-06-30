@@ -1,0 +1,10 @@
+_BASE_: cadl_clipreid_market.yml
+
+MODEL:
+  BACKBONE:
+    TOKEN_SELECT_ENABLED: True
+    TOKEN_SELECT_KEEP_RATIO: 0.80
+    TOKEN_SELECT_START_LAYER: 8
+    TOKEN_SELECT_SCORE: cls_sim
+
+OUTPUT_DIR: models/cadl_clipreid/train_runs/token_select
